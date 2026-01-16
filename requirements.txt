@@ -1,4 +1,5 @@
-# Qwen2.5-7B 混合精度 PTQ (W4 + A4/A8) 依赖包
+# LLM 混合精度 PTQ (Mixed-Precision Post-Training Quantization)
+# 混合精度后训练量化 依赖包
 # ===========================================
 
 # 核心依赖
@@ -7,14 +8,24 @@ transformers>=4.35.0
 numpy>=1.24.0
 tqdm>=4.65.0
 
-# 模拟量化 (mixed_precision_ptq.py)
+# 数据加载
 datasets>=2.14.0
 accelerate>=0.24.0
 
-# 真实量化 (compare_real_quant.py)
+# GGUF 导出
 huggingface-hub>=0.20.0
 gguf>=0.6.0
 
 # llama-cpp-python 需单独安装:
-# macOS (Metal): CMAKE_ARGS="-DLLAMA_METAL=on" pip install llama-cpp-python
-# Linux (CUDA):  CMAKE_ARGS="-DLLAMA_CUDA=on" pip install llama-cpp-python
+# ===========================================
+# macOS (Metal 加速):
+#   CMAKE_ARGS="-DLLAMA_METAL=on" pip install llama-cpp-python
+#
+# Linux (CUDA 加速):
+#   CMAKE_ARGS="-DLLAMA_CUDA=on" pip install llama-cpp-python
+#
+# Linux (CPU only):
+#   pip install llama-cpp-python
+#
+# Windows (CUDA 加速):
+#   $env:CMAKE_ARGS="-DLLAMA_CUDA=on"; pip install llama-cpp-python

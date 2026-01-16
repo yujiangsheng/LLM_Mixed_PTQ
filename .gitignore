@@ -4,27 +4,37 @@ __pycache__/
 *$py.class
 *.so
 .Python
-*.egg-info/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
 .eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
-# 虚拟环境
+# Virtual Environment
 .venv/
 venv/
 ENV/
 
 # IDE
-.vscode/
 .idea/
+.vscode/
 *.swp
 *.swo
-
-# macOS
 .DS_Store
 
-# 模型文件（太大不纳入版本控制）
-*.gguf
-*.bin
-*.safetensors
+# Models (large files)
+models/*.gguf
 
-# 输出文件
-mixed_precision_config.pt
+# Temporary files
+*.tmp
+*.log
